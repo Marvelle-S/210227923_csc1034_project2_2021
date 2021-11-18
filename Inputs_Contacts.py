@@ -13,15 +13,15 @@ def ask_user():
             # Dictionary of code to run when option is picked
             0: "exit_program()",
             1: "new_table = create_table()",
-            2: "display_table(new_table, ' - There are currently [' + str(len(new_table) - 1) + '] indexes. (' + str("
-               "len( new_table)) + ' records) - ')",
+            2: "Contacts.display_table(new_table, ' - There are currently [' + str(len(new_table) - 1) + "
+               "'] indexes. (' + str(len( new_table)) + ' records) - ')",
             3: "input_search_contacts(new_table)",
             4: "input_add_contact(new_table)",
             5: "input_insert_contact(new_table)",
             6: "input_alter_contact(new_table)",
             7: "input_move_contact(new_table)",
             8: "input_delete_contact(new_table)",
-            9: "write_to_file(new_table)"
+            9: "Contacts.write_to_file(new_table)"
         }
         try:
             action = int(input("\nWhat would you like to do?\n - Create New Table(1)\n - Display Table(2)\n"
@@ -43,10 +43,10 @@ def ask_user():
 
 def input_search_contacts(table):
     try:
-        if not Contacts.check_table_empty(table, " - There are no contacts - "):
+        if not check_table_empty(table, " - There are no contacts - "):
             chosen_field = int(input("Which field to search?\n - First Name(0)\n - Last Name(1)\n - Address(2)\n"
                                      " - Phone Number(3)\n - Birthday(4)\n"))
-            if Contacts.check_choice_valid(chosen_field, 0, 4, " - Input valid choice - "):
+            if check_choice_valid(chosen_field, 0, 4, " - Input valid choice - "):
                 search_term = str(input("Search term?\n"))
                 pass
             else:
@@ -56,24 +56,24 @@ def input_search_contacts(table):
     except ValueError:
         print(" - Pick a valid option - ")
         return
+    Contacts.search_contacts(chosen_field, search_term)
 
 
 def input_add_contact(table):
     # Creates new object and writes it into the current table
-    new_contact = Contacts.Record(input("First Name: "), input("Last name: "), input("Address: "),
-                         input("Phone Number: "), input("Birthday: ")).record
-    Contacts.add_contact(table, new_contact)
+    Contacts.add_contact(input("First Name: "), input("Last name: "), input("Address: "),
+                         input("Phone Number: "), input("Birthday: "))
 
 
 def input_insert_contact(table):
     # Utilizing list manipulation for insertion of new contacts
     try:
-        if not Contacts.check_table_empty(table, " - There are no contacts - "):
+        if not check_table_empty(table, " - There are no contacts - "):
             # Try/exception for an int input
             contact_index = int(input("Where would you like to insert a new contact?\n"))
             # Avoids IndexError with if check
-            if Contacts.check_choice_valid(contact_index, 0, (len(table) - 1), "- You can only insert a new contact into index 0 "
-                                                                    "up to " + str(len(table) - 1) + " - "):
+            if check_choice_valid(contact_index, 0, (len(table) - 1), "- You can only insert a new contact into "
+                                                                      "index 0 up to " + str(len(table) - 1) + " - "):
                 pass
             else:
                 return
@@ -82,29 +82,22 @@ def input_insert_contact(table):
     except ValueError:
         print(" - You can only insert a new contact into index 0 up to " + str(len(table) - 1) + ". - ")
         return
-    insert_contact(table, contact_index, input("First Name: "), input("Last name: "), input("Address: "),
-                   input("Phone Number: "), input("Birthday: "))
-
-
-def insert_contact(table, contact_index, first_name, last_name, address, phone_number, birthday):
-    table.insert(contact_index, Contacts.Record(first_name, last_name, address, phone_number, birthday).record)
-    # Confirm insertion was successful
-    print("Inserted record:\n["
-          + str((",".join(table[contact_index])).replace("\n", "")) + "] - Index: " + str(contact_index))
+    Contacts.insert_contact(contact_index, input("First Name: "), input("Last name: "), input("Address: "),
+                            input("Phone Number: "), input("Birthday: "))
 
 
 def input_alter_contact(table):
     # while True:
     try:
         # Check if there are any elements in the table and retrieve for inputs
-        if not Contacts.check_table_empty(table, " - There are no contacts - "):
+        if not check_table_empty(table, " - There are no contacts - "):
             choose_contact = int(input("Which contact to alter?\n"))
             choose_field = int(input("Which number field to alter?\n"))
 
-            if Contacts.check_choice_valid(
+            if check_choice_valid(
                     choose_field, 0, 4, " - You can alter a contact from index 0 up to " + str(len(table) - 1)
                                         + ". - (There are 5 fields in a contact[0 to 4])") \
-                    and Contacts.check_choice_valid(
+                    and check_choice_valid(
                 choose_contact, 0, (len(table) - 1), "- You can alter a contact from index 0 up to " + str(
                     len(table) - 1) + ". - (There are 5 fields in a contact[0 to 4])"):
                 # Really long if statement ^^
@@ -119,4 +112,67 @@ def input_alter_contact(table):
     # Print what is to be changed and change
     print("Chosen data: " + str(table[choose_contact][choose_field]))
     new_data = str(input("Replace with?\n"))
-    Contacts.alter_contact(table, choose_contact, choose_field, new_data)
+    Contacts.alter_contact(choose_contact, choose_field, new_data)
+
+
+def input_delete_contact(table):
+    # Attempt to get a correct input from user
+    try:
+        if not check_table_empty(table, " - There are no contacts - "):
+            contact_index = int(input("Which contact would you like to delete?\n"))
+
+            if check_choice_valid(contact_index, 0, (len(table) - 1),
+                                  " - You can only delete a contact from index 0 to " + str(len(table) - 1) + ". - "):
+                pass
+            else:
+                return
+        else:
+            return
+    except ValueError:
+        print(" - You can only delete a contact from index 0 to " + str(len(table) - 1) + ". - ")
+        return
+    Contacts.delete_contact(contact_index)
+
+
+def input_move_contact(table):
+    try:
+        # Check if there are any elements in the table and retrieve for inputs
+        if not check_table_empty(table, " - There are no contacts - "):
+            chosen_record = int(input("Move which contact?(index)\n"))
+            chosen_destination = int(input("Move to where?(index)\n"))
+
+            if check_choice_valid(chosen_record, 0, (len(table) - 1),
+                                  " - You can choose a contact from index 0 up to " + str(len(table) - 1)) \
+                    and check_choice_valid(chosen_destination, 0, (len(table) - 1),
+                                           " - You can choose a contact from index 0 up to " + str(len(table) - 1)):
+                # Another long if ^^
+                pass
+            else:
+                return
+        else:
+            return
+    except ValueError:
+        print(" - Input valid index - ")
+        return
+    Contacts.move_contact(chosen_record, chosen_destination)
+
+
+def check_table_empty(table, message):
+    """Returns True and prints a message if the table is empty."""
+    if (len(table) - 1) > -1:
+        return False
+    else:
+        print(message)
+        return True
+
+
+def check_choice_valid(number, lower_bound, upper_bound, outside_message):
+    """Checks if user input is valid for the program; if not, an error message is printed"""
+    if lower_bound <= number <= upper_bound:
+        return True
+    else:
+        print(outside_message)
+        return False
+
+
+ask_user()
