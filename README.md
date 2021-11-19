@@ -22,7 +22,7 @@ Differentiating the input functions from the core parts of the project was done 
 Separating the two has also led to clearer code as the functions are a lot less bulky.
 
 Use Case:
-Thought there are many ways to handle data in this project, if the user wants to add daata then they can either input or add.
+Thought there are many ways to handle data in this project, if the user wants to add data then they can either input or add.
 The difference here being that add would append the data to the bottom fo the csv whereas insert would insert the user created record into an occupied spot in the csv.
 Through running the Inputs_Contacts.py file, these can be done through inputing 4 or 5, being add and input respectively; from there the program will as to input data into the fields within a contact.
 After that, the DATA csv will be automatically created.
