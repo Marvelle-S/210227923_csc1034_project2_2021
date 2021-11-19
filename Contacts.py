@@ -18,7 +18,7 @@ def create_table():
     i = 0
     try:
         # Attempts to read file
-        with open("DATA.csv", "r", 8) as csv_file:
+        with open("DATA.csv", "r+", 8) as csv_file:
             for line in csv_file:
                 # Separates the values in the file line by line
                 line = line.split(',')
@@ -65,6 +65,7 @@ def display_table(display_message):
         for i in table:
             print("[" + ((" , ".join(i)).replace("\n", "")) + "] - Index: " + str(table.index(i)))
     else:
+        print(" - There are no contacts - ")
         return
 
 
