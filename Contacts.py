@@ -59,7 +59,7 @@ def exit_program():
 def display_table(display_message):
     """Shows a line by line print out of the current table."""
     table = create_table()
-    if not (len(table) - 1) > -1:
+    if len(table) - 1 > 0:
         if display_message and not display_message.isspace():
             print(str(display_message))
         for i in table:
@@ -69,6 +69,7 @@ def display_table(display_message):
 
 
 def search_contacts(chosen_field, search_term):
+    """Main function to search retrieved record for specific contacts"""
     table = create_table()
     results = []
     results_indexes = []
@@ -89,6 +90,7 @@ def search_contacts(chosen_field, search_term):
 
 
 def add_contact(first_name, last_name, phone_number, address, birthday):
+    """Procedure to add contact to csv"""
     table = create_table()
     record = Record(first_name, last_name, address, phone_number, (birthday + "\n")).record
     table.append(record)
@@ -99,6 +101,7 @@ def add_contact(first_name, last_name, phone_number, address, birthday):
 
 
 def insert_contact(contact_index, first_name, last_name, address, phone_number, birthday):
+    """Inserts contact into chosen space in csv"""
     table = create_table()
     table.insert(contact_index, Record(first_name, last_name, address, phone_number, (birthday + "\n")).record)
     # Confirm insertion was successful
@@ -108,7 +111,7 @@ def insert_contact(contact_index, first_name, last_name, address, phone_number, 
 
 
 def alter_contact(choose_contact, choose_field, new_data):
-    """Alters a field in a contact"""
+    """Alters a field in a contact within the csv"""
     table = create_table()
     # Make sure data was actually inputted
     if new_data and not new_data.isspace():
@@ -119,9 +122,10 @@ def alter_contact(choose_contact, choose_field, new_data):
         print(" - Input valid data - ")
         return
     write_to_file(table)
-    
-    
+
+
 def move_contact(chosen_record, chosen_destination):
+    """Moves a contact to another chosen index"""
     table = create_table()
     temp = table[chosen_record]
     table.pop(chosen_record)
@@ -131,14 +135,11 @@ def move_contact(chosen_record, chosen_destination):
 
 
 def delete_contact(contact_index):
+    """Deletes a chosen contact"""
     table = create_table()
     # Show user what they removed
     print("Removed record:\n[" + str((",".join(table[contact_index])).replace("\n", ""))
           + "] - Index: " + str(contact_index))
     table.pop(contact_index)
     write_to_file(table)
-
-
-
-
 
