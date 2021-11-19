@@ -1,4 +1,4 @@
-# C210227923_csc1034_assessment2
+# 210227923_csc1034_assessment2
 Implementation of a simple contacts application
 
 Overview of the Application:
